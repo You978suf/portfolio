@@ -169,6 +169,8 @@ body{background:var(--bg);color:var(--text);font-family:'Poppins',sans-serif;fon
 .project-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-h);border-color:rgba(58,123,213,0.35);}
 .project-img{height:130px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));display:flex;align-items:center;justify-content:center;}
 .project-img-placeholder{font-size:2.8rem;color:rgba(255,255,255,0.28);}
+.project-img.has-photo{height:180px;background:var(--bg-alt);}
+.project-img.has-photo img{width:100%;height:100%;object-fit:contain;}
 .project-content{padding:20px 22px;}
 .project-content h3{font-family:'Montserrat',sans-serif;font-size:0.97rem;font-weight:700;color:var(--primary);margin-bottom:8px;}
 .project-content p{font-size:0.84rem;color:var(--text-mid);margin-bottom:14px;line-height:1.65;}
@@ -187,6 +189,12 @@ body{background:var(--bg);color:var(--text);font-family:'Poppins',sans-serif;fon
 .achievement-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
 .achievement-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;display:flex;gap:14px;align-items:flex-start;transition:var(--tr);}
 .achievement-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:rgba(58,123,213,0.35);}
+.achievement-card.has-photo{flex-direction:column;gap:12px;padding:16px;}
+.achievement-photo{display:block;width:100%;height:180px;object-fit:cover;border-radius:10px;background:var(--bg-alt);}
+.achievement-photo.portrait{object-fit:contain;}
+.achievement-card.has-photo .achievement-details{width:100%;}
+.achievement-source{display:inline-flex;align-items:center;gap:5px;font-size:0.71rem;font-weight:600;color:var(--primary);text-decoration:none;margin-top:9px;}
+.achievement-source:hover{text-decoration:underline;}
 .achievement-icon{width:44px;height:44px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.05rem;flex-shrink:0;}
 .achievement-details h3{font-size:0.88rem;font-weight:700;color:var(--primary);margin-bottom:4px;line-height:1.3;}
 .achievement-details p{font-size:0.8rem;color:var(--text-mid);margin-bottom:6px;}
@@ -358,6 +366,19 @@ body{background:var(--bg);color:var(--text);font-family:'Poppins',sans-serif;fon
         <div class="col-header"><i class="fas fa-briefcase"></i> Work Experience</div>
         <div class="timeline">
           <div class="timeline-item animate-item">
+            <div class="timeline-icon"><i class="fas fa-server"></i></div>
+            <div class="timeline-content">
+              <h3>IT Tamkeen Trainee</h3>
+              <h4>Oman Broadband</h4>
+              <p class="timeline-date">Sep 2026 – Dec 2026 · Completed</p>
+              <ul class="timeline-details">
+                <li>Worked alongside the IT team on enterprise IT operations and technical support.</li>
+                <li>Worked on monitoring and service-desk automation, including ways to make server alerts more actionable.</li>
+              </ul>
+              <div class="tl-tags"><span class="tl-tag">IT Operations</span><span class="tl-tag">Monitoring</span><span class="tl-tag">Automation</span></div>
+            </div>
+          </div>
+          <div class="timeline-item animate-item">
             <div class="timeline-icon"><i class="fas fa-helicopter"></i></div>
             <div class="timeline-content">
               <h3>AI Drone Trainer</h3>
@@ -493,13 +514,14 @@ body{background:var(--bg);color:var(--text);font-family:'Poppins',sans-serif;fon
       </div>
 
       <div class="project-card animate-item">
-        <div class="project-img"><div class="project-img-placeholder"><i class="fas fa-hands"></i></div></div>
+        <div class="project-img has-photo"><img src="images/linkedin/jissr.jpg" alt="JISSR-OM web application as shown in the project presentation" loading="lazy"></div>
         <div class="project-content">
           <h3>JISSR-OM: Omani Sign Language Translator (FYP)</h3>
           <p>Released team prototype from SQU. It translates Omani Sign Language from a webcam into Arabic and English text and speech, and uses an animated avatar to sign supported words from text or speech.</p>
           <div class="project-tech"><span>PyTorch</span><span>Computer Vision</span><span>Flask</span><span>MySQL</span></div>
           <div class="project-links">
             <a href="https://github.com/You978suf/OSLT" class="project-link"><i class="fab fa-github"></i> GitHub</a>
+            <a href="https://www.linkedin.com/feed/update/urn:li:activity:7462496732057296897/" class="project-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i> LinkedIn</a>
           </div>
         </div>
       </div>
@@ -585,12 +607,31 @@ body{background:var(--bg);color:var(--text);font-family:'Poppins',sans-serif;fon
 
         <div class="tab-pane active" id="achievements-pane">
           <div class="achievement-cards">
-            <div class="achievement-card animate-item">
-              <div class="achievement-icon"><i class="fas fa-medal"></i></div>
+            <div class="achievement-card has-photo animate-item">
+              <img class="achievement-photo" src="images/linkedin/china.jpg" alt="Omani youth delegation meeting technology representatives in China" loading="lazy">
+              <div class="achievement-details">
+                <h3>Omani Youth Elite Delegation to China</h3>
+                <p>Participated in an AI-focused technology exchange in Beijing, Hangzhou and Yiwu, exploring AI, robotics and digital transformation.</p>
+                <span class="achievement-date">Nov 2026 · International</span><br>
+                <a class="achievement-source" href="https://www.linkedin.com/feed/update/urn:li:activity:7532841819328573440/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i> LinkedIn post</a>
+              </div>
+            </div>
+            <div class="achievement-card has-photo animate-item">
+              <img class="achievement-photo portrait" src="images/linkedin/csg.jpg" alt="Speaking at the Computer Science Group session at Sultan Qaboos University" loading="lazy">
+              <div class="achievement-details">
+                <h3>Guest Speaker, SQU Computer Science Group</h3>
+                <p>Shared lessons from our JISSR-OM Omani Sign Language translation project at a graduation-project session.</p>
+                <span class="achievement-date">2026 · SQU</span><br>
+                <a class="achievement-source" href="https://www.linkedin.com/feed/update/urn:li:activity:7523609179576676352/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i> LinkedIn post</a>
+              </div>
+            </div>
+            <div class="achievement-card has-photo animate-item">
+              <img class="achievement-photo" src="images/linkedin/techolympics.jpg" alt="Participants at the TechOlympics 2025 competition in Tehran" loading="lazy">
               <div class="achievement-details">
                 <h3>TechOlympics 2025, Tehran, Iran</h3>
                 <p>3rd place among international teams · 22nd overall. Represented Oman in the AI Final Stage.</p>
-                <span class="achievement-date">2025 · International</span>
+                <span class="achievement-date">2025 · International</span><br>
+                <a class="achievement-source" href="https://www.linkedin.com/feed/update/urn:li:activity:7391681212475392000/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i> LinkedIn post</a>
               </div>
             </div>
             <div class="achievement-card animate-item">
