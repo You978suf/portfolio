@@ -200,19 +200,17 @@ body{background:var(--bg);color:var(--text);font-family:'Poppins',sans-serif;fon
 .certification-content p{font-size:0.75rem;color:var(--text-mid);margin-top:3px;}
 
 /* CONTACT */
-.contact-container{display:grid;grid-template-columns:1fr 1.4fr;gap:50px;align-items:start;}
-.contact-info{display:flex;flex-direction:column;gap:13px;}
+.contact-container{max-width:1050px;margin:0 auto;}
+.contact-info{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;}
+.contact-info .contact-card{grid-column:span 2;}
+.contact-info .contact-card:nth-last-child(-n+2){grid-column:span 3;}
 .contact-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;display:flex;gap:14px;align-items:center;transition:var(--tr);box-shadow:var(--shadow);text-decoration:none;color:inherit;}
-.contact-card:hover{border-color:var(--accent);transform:translateX(4px);}
+a.contact-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+.contact-details{min-width:0;}
+a.contact-card .contact-details p{overflow-wrap:anywhere;}
 .contact-icon{width:42px;height:42px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;flex-shrink:0;}
 .contact-details h3{font-size:0.8rem;font-weight:700;color:var(--primary);margin-bottom:2px;}
 .contact-details p{font-size:0.84rem;color:var(--text-mid);}
-.contact-form-container{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:30px;box-shadow:var(--shadow);}
-.contact-form{display:flex;flex-direction:column;gap:16px;}
-.form-group input,.form-group textarea{width:100%;padding:13px 16px;border:1px solid var(--border);border-radius:9px;background:var(--bg-alt);font-family:'Poppins',sans-serif;font-size:0.9rem;color:var(--text);outline:none;transition:var(--tr);resize:none;}
-.form-group textarea{height:120px;}
-.form-group input:focus,.form-group textarea:focus{border-color:var(--accent);background:#fff;}
-.submit-btn{display:flex;align-items:center;justify-content:center;gap:8px;}
 
 /* FOOTER */
 .footer{background:var(--primary-dark);color:rgba(255,255,255,0.55);padding:30px 6%;}
@@ -249,7 +247,9 @@ body{background:var(--bg);color:var(--text);font-family:'Poppins',sans-serif;fon
   .skills-container{grid-template-columns:1fr;}
   .achievement-cards{grid-template-columns:1fr 1fr;}
   .certifications-list{grid-template-columns:1fr 1fr;}
-  .contact-container{grid-template-columns:1fr;}
+  .contact-info{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .contact-info .contact-card,.contact-info .contact-card:nth-last-child(-n+2){grid-column:span 1;}
+  .contact-info .contact-card:last-child{grid-column:1/-1;}
 }
 @media(max-width:600px){
   .home-section{min-height:82vh;min-height:82svh;padding:116px 6% 78px;}
@@ -259,7 +259,8 @@ body{background:var(--bg);color:var(--text);font-family:'Poppins',sans-serif;fon
   .home-section .cta-buttons{gap:10px;}
   .home-section .btn{min-width:0;flex:1 1 130px;max-width:205px;padding:13px 14px;}
   .projects-container{grid-template-columns:1fr;}
-  .contact-form-container{padding:22px 18px;}
+  .contact-info{grid-template-columns:minmax(0,1fr);gap:12px;}
+  .contact-info .contact-card:last-child{grid-column:auto;}
   .info-item{flex-wrap:wrap;gap:3px 10px;}
   .info-title{min-width:94px;}
   .info-value{overflow-wrap:anywhere;}
@@ -293,16 +294,6 @@ a.info-value{text-decoration:underline;text-underline-offset:3px;color:var(--pri
 .project-links{flex-wrap:wrap;}
 .project-card{display:flex;flex-direction:column;}
 .project-content{flex:1;}
-.contact-form-title{font-size:1.12rem;color:var(--primary);margin-bottom:5px;}
-.form-note{font-size:.83rem;color:var(--text-mid);line-height:1.55;margin-bottom:18px;}
-.form-group label{display:block;font-size:.82rem;font-weight:600;color:var(--primary);margin-bottom:6px;}
-.optional{font-weight:400;color:var(--text-mid);}
-.contact-fallback{margin:16px 0 0;}
-.contact-fallback a{color:var(--primary);text-underline-offset:3px;}
-.form-status{color:#176638;font-size:.9rem;font-weight:600;padding:14px;border:1px solid #b7ddc5;border-radius:8px;background:#ecf8ef;}
-.form-status.error{color:#8b3525;border-color:#edc3b6;background:#fff3ee;}
-.form-status.pending{color:var(--primary);border-color:var(--border);background:var(--bg-alt);}
-.contact-whatsapp-btn{width:100%;border:1px solid var(--border);color:var(--primary);background:var(--bg-alt);}.contact-whatsapp-btn:hover{border-color:var(--accent);background:#fff;}.contact-fallback a{overflow-wrap:anywhere;}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important;}}
 </style>
 <noscript><style>.menu-toggle{display:none;}@media(max-width:960px){.nav-menu{display:flex;position:static;flex-wrap:wrap;flex-direction:row;padding:6px;}.navbar-container{height:auto;min-height:70px;flex-wrap:wrap;padding:8px 6%;}.navbar{position:static;}.home-section{min-height:75vh;}}.tab-pane{display:block!important;}.tab-btn{display:none;}</style></noscript>
@@ -742,10 +733,6 @@ a.info-value{text-decoration:underline;text-underline-offset:3px;color:var(--pri
     <div class="section-title"><h2>Contact Me</h2><div class="underline"></div></div>
     <div class="contact-container">
       <div class="contact-info">
-        <div class="contact-card">
-          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
-          <div class="contact-details"><h3>Location</h3><p>Muscat-Seeb, Oman</p></div>
-        </div>
         <a href="mailto:mr.yousufalshaaili@gmail.com" class="contact-card">
           <div class="contact-icon"><i class="fas fa-envelope"></i></div>
           <div class="contact-details"><h3>Email</h3><p>mr.yousufalshaaili@gmail.com</p></div>
@@ -759,26 +746,15 @@ a.info-value{text-decoration:underline;text-underline-offset:3px;color:var(--pri
           <div class="contact-details"><h3>Phone</h3><p>+968 97856899</p></div>
         </a>
         <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="contact-details"><h3>Location</h3><p>Muscat-Seeb, Oman</p></div>
+        </div>
+        <div class="contact-card">
           <div class="contact-icon"><i class="fas fa-language"></i></div>
           <div class="contact-details"><h3>Languages</h3><p>Arabic, English</p></div>
         </div>
       </div>
 
-      <div class="contact-form-container">
-        <h3 class="contact-form-title">Send me a message</h3>
-        <p class="form-note">Write your message, then choose email or WhatsApp. Your message will be ready to send in your chosen app.</p>
-        <form class="contact-form" action="mailto:mr.yousufalshaaili@gmail.com" method="POST" enctype="text/plain" id="contact-form">
-          <div class="form-group"><label for="contact-name">Name</label><input id="contact-name" type="text" name="name" placeholder="Your name" autocomplete="name" maxlength="120" required></div>
-          <div class="form-group"><label for="contact-email">Email</label><input id="contact-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" maxlength="254" required></div>
-          <div class="form-group"><label for="contact-phone">Phone <span class="optional">(optional)</span></label><input id="contact-phone" type="tel" name="phone" placeholder="Your phone number" autocomplete="tel" maxlength="40"></div>
-          <div class="form-group"><label for="contact-subject">Subject</label><input id="contact-subject" type="text" name="subject" placeholder="What would you like to discuss?" maxlength="160" required></div>
-          <div class="form-group"><label for="contact-message">Message</label><textarea id="contact-message" name="message" placeholder="Your message" maxlength="4000" required></textarea></div>
-          <button type="submit" class="btn primary-btn submit-btn">Continue to Email</button>
-          <button type="button" id="whatsapp-draft-btn" class="btn contact-whatsapp-btn">Continue to WhatsApp</button>
-          <p id="form-status" class="form-status" role="status" hidden></p>
-        </form>
-        <p class="form-note contact-fallback">You can also email me at <a href="mailto:mr.yousufalshaaili@gmail.com">mr.yousufalshaaili@gmail.com</a>.</p>
-      </div>
     </div>
   </div>
 </section>
@@ -873,41 +849,6 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   });
 });
 
-// Compose the message in the visitor's chosen app; never claim it has been sent.
-const contactForm = document.getElementById('contact-form');
-const contactStatus = document.getElementById('form-status');
-const whatsappDraft = document.getElementById('whatsapp-draft-btn');
-function messageDraft(data) {
-  const subject = String(data.get('subject') || 'Portfolio inquiry').trim();
-  const message = String(data.get('message') || '').trim();
-  const details = ['Name: ' + data.get('name'), 'Email: ' + data.get('email')];
-  if (data.get('phone')) details.push('Phone: ' + data.get('phone'));
-  return {subject, body: message + '\n\n' + details.join('\n')};
-}
-function emailURL(draft) {
-  return 'mailto:mr.yousufalshaaili@gmail.com?subject=' + encodeURIComponent(draft.subject) + '&body=' + encodeURIComponent(draft.body.replace(/\n/g,'\r\n'));
-}
-function whatsappURL(draft) {
-  return 'https://wa.me/96897856899?text=' + encodeURIComponent(draft.subject + '\n\n' + draft.body);
-}
-function showDraftStatus(app) {
-  contactStatus.hidden = false;
-  contactStatus.className = 'form-status pending';
-  contactStatus.textContent = 'Your draft is ready. Send it from ' + app + ' to complete your message.';
-}
-contactForm.addEventListener('submit', event => {
-  event.preventDefault();
-  if (!contactForm.reportValidity()) return;
-  const url = emailURL(messageDraft(new FormData(contactForm)));
-  showDraftStatus('your email app');
-  window.location.href = url;
-});
-whatsappDraft.addEventListener('click', () => {
-  if (!contactForm.reportValidity()) return;
-  const url = whatsappURL(messageDraft(new FormData(contactForm)));
-  showDraftStatus('WhatsApp');
-  window.location.href = url;
-});
 </script>
 </body>
 </html>
